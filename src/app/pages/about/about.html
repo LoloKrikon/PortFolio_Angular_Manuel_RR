@@ -1,0 +1,63 @@
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+
+
+            <!-- Contenido principal: Biografia -->
+            <article class="blog-post">
+                <h2 class="display-5 link-body-emphasis mb-4">{{ languageService.t.ABOUT.TITLE }}</h2>
+
+                <!-- Inicios -->
+                <div class="mb-5">
+                    <h3 class="h4 text-primary"><i class="bi bi-pc-display me-2"></i>{{
+                        languageService.t.ABOUT.SECT1_TITLE }}</h3>
+                    <p>{{ languageService.t.ABOUT.SECT1_TEXT }}</p>
+                </div>
+
+                <!-- Estudios -->
+                <div class="mb-5">
+                    <h3 class="h4 text-primary"><i class="bi bi-code-slash me-2"></i>{{
+                        languageService.t.ABOUT.SECT2_TITLE }}</h3>
+                    <p>{{ languageService.t.ABOUT.SECT2_TEXT }}</p>
+                </div>
+
+                <!-- Ciberseguridad -->
+                <div class="mb-5">
+                    <h3 class="h4 text-primary"><i class="bi bi-shield-lock me-2"></i>{{
+                        languageService.t.ABOUT.SECT3_TITLE }}</h3>
+                    <p>{{ languageService.t.ABOUT.SECT3_TEXT }}</p>
+                </div>
+
+                <!-- Resumen final -->
+                <div class="alert alert-light border-start border-4 border-primary" role="alert">
+                    <h4 class="alert-heading h5">✨ {{ languageService.t.ABOUT.SUMMARY_TITLE }}</h4>
+                    <p class="mb-0">{{ languageService.t.ABOUT.SUMMARY_TEXT }}</p>
+                </div>
+            </article>
+
+            <!-- Redes Sociales -->
+            <section class="mt-5 pt-4 border-top text-center">
+                <h3 class="h5 mb-4">{{ languageService.t.ABOUT.CONNECT }}</h3>
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <a href="https://www.linkedin.com/in/manuel-rico-ruiz/" target="_blank"
+                        class="btn btn-outline-primary btn-lg">
+                        <i class="bi bi-linkedin me-2"></i>LinkedIn
+                    </a>
+                    <a href="https://github.com/LoloKrikon" target="_blank" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-github me-2"></i>GitHub
+                    </a>
+                    <button (click)="showEmail()" class="btn btn-outline-secondary btn-lg">
+                        <i class="bi bi-envelope me-2"></i>Email
+                    </button>
+                    <a href="https://linktr.ee/lolokriko" target="_blank" class="btn btn-outline-success btn-lg">
+                        <i class="bi bi-link-45deg me-2"></i>Linktree
+                    </a>
+                </div>
+            </section>
+
+        </div>
+    </div>
+</main>
+
+<app-footer></app-footer>

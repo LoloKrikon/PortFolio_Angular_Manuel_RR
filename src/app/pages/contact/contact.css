@@ -1,0 +1,12 @@
+input::placeholder,
+textarea::placeholder {
+    color: #adb5bd;
+}
+
+input:focus,
+textarea:focus {
+    background-color: #495057 !important;
+    color: #fff !important;
+    border-color: var(--bs-primary) !important;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}

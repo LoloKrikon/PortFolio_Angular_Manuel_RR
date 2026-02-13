@@ -1,0 +1,8 @@
+/* Animacion de hover para botones */
+.btn {
+    transition: transform 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+}

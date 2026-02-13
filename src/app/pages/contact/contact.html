@@ -1,0 +1,63 @@
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow-lg bg-dark border-secondary">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4 text-primary">{{ languageService.t.CONTACT.TITLE }}</h2>
+
+                    <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show" role="alert">
+                        {{ successMessage }}
+                        <button type="button" class="btn-close" (click)="successMessage=''" aria-label="Close"></button>
+                    </div>
+
+                    <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+                        <div class="mb-3">
+                            <label for="name" class="form-label text-light">{{ languageService.t.CONTACT.NAME }}</label>
+                            <input type="text" id="name" class="form-control bg-secondary text-light border-0"
+                                formControlName="name"
+                                [ngClass]="{ 'is-invalid': submitted && contactForm.get('name')?.errors }">
+                            <div *ngIf="submitted && contactForm.get('name')?.errors" class="invalid-feedback">
+                                <div *ngIf="contactForm.get('name')?.hasError('required')">{{
+                                    languageService.t.CONTACT.ERROR_NAME }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label text-light">{{ languageService.t.CONTACT.EMAIL
+                                }}</label>
+                            <input type="email" id="email" class="form-control bg-secondary text-light border-0"
+                                formControlName="email"
+                                [ngClass]="{ 'is-invalid': submitted && contactForm.get('email')?.errors }">
+                            <div *ngIf="submitted && contactForm.get('email')?.errors" class="invalid-feedback">
+                                <div *ngIf="contactForm.get('email')?.hasError('required')">{{
+                                    languageService.t.CONTACT.ERROR_EMAIL }}
+                                </div>
+                                <div *ngIf="contactForm.get('email')?.hasError('email')">{{
+                                    languageService.t.CONTACT.ERROR_EMAIL }}</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="message" class="form-label text-light">{{ languageService.t.CONTACT.MSG
+                                }}</label>
+                            <textarea id="message" rows="5" class="form-control bg-secondary text-light border-0"
+                                formControlName="message"
+                                [ngClass]="{ 'is-invalid': submitted && contactForm.get('message')?.errors }"></textarea>
+                            <div *ngIf="submitted && contactForm.get('message')?.errors" class="invalid-feedback">
+                                <div *ngIf="contactForm.get('message')?.hasError('required')">{{
+                                    languageService.t.CONTACT.ERROR_MSG }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-lg text-white" style="background-color: blue;">{{
+                                languageService.t.CONTACT.SEND }}</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>

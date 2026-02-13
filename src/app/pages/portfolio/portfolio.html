@@ -1,0 +1,26 @@
+<main class="container py-5">
+    <div class="row mb-5 text-center">
+        <div class="col-12">
+            <h2 class="display-4 fw-bold text-primary">{{ 'Mi Portfolio' | uppercase }}</h2>
+            <p class="lead text-secondary">Una selección de mis proyectos más recientes.</p>
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <div class="col" *ngFor="let project of projects">
+            <app-project-card [project]="project"></app-project-card>
+        </div>
+        <!-- Proyecto futuro (lo pongo a mano para que se vea que hay mas cosas) -->
+        <div class="col">
+            <div class="card h-100 shadow-sm border-0 bg-dark text-light"
+                style="opacity: 0.7; border: 2px dashed red !important;">
+                <div class="card-body d-flex flex-column justify-content-center align-items-center"
+                    style="min-height: 200px;">
+                    <h5 class="card-title text-muted">Proyecto 3 (Próximamente)</h5>
+                    <p class="card-text text-center text-muted">Trabajando en algo nuevo...</p>
+                    <button class="btn btn-outline-secondary btn-sm disabled">Ver detalles</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
